@@ -1,0 +1,1329 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap');
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%, #27223b, #0b0a12 70%);
+
+    color: #f8f5f2;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+
+/* -------------------------
+   SCENES
+------------------------- */
+
+.scene {
+    position: absolute;
+
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* -------------------------
+   CONTENT
+------------------------- */
+
+.welcome-content,
+.birthday-content,
+.memory-content,
+.letter-content,
+.final-content {
+
+    text-align: center;
+
+    width: 90%;
+    max-width: 650px;
+}
+
+
+/* -------------------------
+   TEXT
+------------------------- */
+
+.small-text {
+    font-size: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    opacity: 0.6;
+
+    margin-bottom: 25px;
+}
+
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(60px, 10vw, 110px);
+
+    font-weight: 400;
+
+    line-height: 0.95;
+
+    letter-spacing: 3px;
+}
+
+
+h1 span {
+    font-style: italic;
+}
+
+
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 36px;
+
+    font-weight: 400;
+
+    margin-top: 25px;
+}
+
+
+.sub-text {
+    margin-top: 25px;
+
+    line-height: 1.8;
+
+    font-size: 15px;
+
+    opacity: 0.65;
+}
+
+
+/* -------------------------
+   BUTTON
+------------------------- */
+
+button {
+
+    margin-top: 40px;
+
+    padding: 14px 28px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+button:hover {
+
+    background: rgba(255,255,255,0.18);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.3);
+}
+
+
+/* -------------------------
+   BIRTHDAY
+------------------------- */
+
+.name {
+
+    letter-spacing: 15px;
+
+    margin-left: 15px;
+}
+
+
+/* -------------------------
+   MEMORY
+------------------------- */
+
+.photo-placeholder {
+
+    width: min(350px, 80vw);
+
+    height: 400px;
+
+    margin: 30px auto;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.05);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+.photo-placeholder span {
+
+    font-size: 45px;
+
+    opacity: 0.7;
+}
+
+
+.photo-placeholder p {
+
+    opacity: 0.4;
+
+    font-size: 13px;
+}
+
+
+.memory-caption {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 24px;
+
+    font-style: italic;
+
+    opacity: 0.8;
+}
+
+
+/* -------------------------
+   LETTER
+------------------------- */
+
+.envelope {
+
+    font-size: 65px;
+
+    margin-bottom: 20px;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+
+.letter-text {
+
+    max-width: 600px;
+
+    margin: 30px auto;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 22px;
+
+    line-height: 1.7;
+
+    opacity: 0.9;
+}
+
+
+#finalBtn {
+
+    opacity: 0;
+
+    transition: opacity 1s ease;
+}
+
+
+#finalBtn.show {
+
+    opacity: 1;
+}
+
+
+/* -------------------------
+   FINAL
+------------------------- */
+
+.final-content h1 {
+
+    font-size: clamp(55px, 9vw, 95px);
+}
+
+
+.final-content p {
+
+    margin-top: 30px;
+
+    line-height: 2;
+
+    opacity: 0.7;
+}
+
+
+.final-content h2 {
+
+    margin-top: 35px;
+}
+
+
+.stars {
+
+    margin: 30px 0;
+
+    opacity: 0.5;
+
+    letter-spacing: 15px;
+}
+
+
+/* -------------------------
+   FLOATING ANIMATION
+------------------------- */
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* -------------------------
+   PARTICLES
+------------------------- */
+
+.particles::before,
+.particles::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 3px;
+    height: 3px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    box-shadow:
+        10vw 20vh white,
+        25vw 70vh white,
+        40vw 30vh white,
+        55vw 80vh white,
+        70vw 15vh white,
+        85vw 60vh white,
+        90vw 25vh white,
+        15vw 90vh white;
+
+    opacity: 0.3;
+
+    animation: twinkle 4s infinite alternate;
+}
+
+
+@keyframes twinkle {
+
+    from {
+        opacity: 0.1;
+    }
+
+    to {
+        opacity: 0.6;
+    }
+}
+
+
+/* -------------------------
+   MOBILE
+------------------------- */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 65px;
+    }
+
+    .name {
+        letter-spacing: 8px;
+    }
+
+    .letter-text {
+        font-size: 19px;
+    }
+
+    .photo-placeholder {
+        height: 330px;
+    }
+}
+/* -------------------------
+   CAKE
+------------------------- */
+
+.cake-content {
+    text-align: center;
+}
+
+.cake-title {
+    margin-top: 10px;
+    font-size: 38px;
+}
+
+.cake-area {
+    height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 15px;
+}
+
+
+/* Cake */
+
+.cake {
+    position: relative;
+
+    width: 220px;
+    height: 150px;
+
+    margin-top: 40px;
+}
+
+
+/* Cake body */
+
+.cake-body {
+
+    position: absolute;
+
+    bottom: 0;
+
+    left: 10px;
+
+    width: 200px;
+
+    height: 100px;
+
+    border-radius: 12px 12px 20px 20px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #d6a067,
+            #a96539
+        );
+
+    box-shadow:
+        0 20px 40px rgba(0,0,0,0.4);
+}
+
+
+/* Cake top */
+
+.cake-top {
+
+    position: absolute;
+
+    left: 10px;
+
+    top: 35px;
+
+    width: 200px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: #f2c49b;
+
+    z-index: 2;
+}
+
+
+/* Cream */
+
+.cream {
+
+    position: absolute;
+
+    top: 8px;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 25px;
+
+    border-radius: 50%;
+
+    background: #fff4e8;
+
+    z-index: 4;
+}
+
+
+/* Chocolate */
+
+.chocolate-drip {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 35px;
+
+    background: #6e3925;
+
+    border-radius: 50%;
+
+    z-index: 3;
+}
+
+
+/* -------------------------
+   CANDLES
+------------------------- */
+
+.candle {
+
+    position: absolute;
+
+    width: 12px;
+
+    height: 55px;
+
+    bottom: 100px;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #f7d9e8,
+            #f7d9e8 5px,
+            #d98fb1 5px,
+            #d98fb1 10px
+        );
+
+    border-radius: 4px;
+
+    z-index: 10;
+}
+
+
+.candle1 {
+    left: 55px;
+}
+
+.candle2 {
+    left: 104px;
+}
+
+.candle3 {
+    left: 153px;
+}
+
+
+/* -------------------------
+   FLAMES
+------------------------- */
+
+.flame {
+
+    position: absolute;
+
+    width: 15px;
+
+    height: 23px;
+
+    left: -1px;
+
+    top: -22px;
+
+    border-radius: 50% 50% 50% 50%;
+
+    background: #ffd36a;
+
+    box-shadow:
+        0 0 15px #ffb347,
+        0 0 30px rgba(255,179,71,0.5);
+
+    animation:
+        flicker 0.15s infinite alternate;
+}
+
+
+@keyframes flicker {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(0.85) translateY(-2px);
+    }
+}
+
+
+/* -------------------------
+   BLOW MESSAGE
+------------------------- */
+
+.blow-text {
+
+    margin-top: 5px;
+
+    font-size: 15px;
+
+    opacity: 0.65;
+}
+
+
+#blowBtn {
+
+    margin-top: 15px;
+}
+
+
+/* -------------------------
+   CANDLES OUT
+------------------------- */
+
+.candles-out .flame {
+
+    display: none;
+}
+
+
+.candles-out .candle {
+
+    opacity: 0.7;
+}
+
+
+/* -------------------------
+   HAPPY BIRTHDAY REVEAL
+------------------------- */
+
+.happy-reveal {
+
+    animation:
+        birthdayReveal 1s ease forwards;
+}
+
+
+@keyframes birthdayReveal {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* -------------------------
+   KARTIK THINGS
+------------------------- */
+
+.things-content {
+    text-align: center;
+    width: 90%;
+    max-width: 900px;
+}
+
+.things-title {
+    font-size: clamp(55px, 8vw, 85px);
+    margin-bottom: 45px;
+}
+
+.things-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.thing-card {
+    width: 230px;
+    min-height: 230px;
+
+    padding: 30px 20px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.06);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(10px);
+
+    transition: transform 0.4s ease,
+                background 0.4s ease;
+}
+
+.thing-card:hover {
+    transform: translateY(-10px);
+
+    background: rgba(255,255,255,0.1);
+}
+
+.thing-icon {
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+.thing-card h2 {
+    margin: 0;
+
+    font-size: 28px;
+}
+
+.thing-card p {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    opacity: 0.6;
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .things-grid {
+        gap: 12px;
+    }
+
+    .thing-card {
+        width: 30%;
+        min-width: 100px;
+
+        padding: 18px 10px;
+    }
+
+    .thing-icon {
+        font-size: 38px;
+    }
+
+    .thing-card h2 {
+        font-size: 20px;
+    }
+
+    .thing-card p {
+        font-size: 11px;
+    }
+}
+/* =====================================================
+   FINAL BIRTHDAY CELEBRATION
+===================================================== */
+
+#celebration-layer {
+
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 1000;
+
+    overflow: hidden;
+}
+
+
+/* -------------------------
+   LANTERNS
+------------------------- */
+
+.lantern {
+
+    position: absolute;
+
+    font-size: 35px;
+
+    opacity: 0.75;
+
+    animation:
+        lanternFloat 12s linear infinite;
+
+}
+
+
+.lantern1 {
+    left: 8%;
+    bottom: -60px;
+
+    animation-delay: 0s;
+}
+
+
+.lantern2 {
+    left: 48%;
+    bottom: -80px;
+
+    animation-delay: 4s;
+}
+
+
+.lantern3 {
+    right: 10%;
+    bottom: -50px;
+
+    animation-delay: 7s;
+}
+
+
+@keyframes lanternFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            translateX(0)
+            rotate(-5deg);
+
+        opacity: 0;
+
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    50% {
+
+        transform:
+            translateY(-55vh)
+            translateX(30px)
+            rotate(5deg);
+
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+
+        transform:
+            translateY(-120vh)
+            translateX(-20px)
+            rotate(-5deg);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* -------------------------
+   BALLOONS
+------------------------- */
+
+.balloon {
+
+    position: absolute;
+
+    font-size: 40px;
+
+    opacity: 0.5;
+
+    animation:
+        balloonFloat 8s ease-in-out infinite;
+
+}
+
+
+.balloon1 {
+
+    left: 4%;
+    bottom: 5%;
+
+    animation-delay: 1s;
+
+}
+
+
+.balloon2 {
+
+    right: 5%;
+    top: 20%;
+
+    animation-delay: 3s;
+
+}
+
+
+.balloon3 {
+
+    right: 15%;
+    bottom: 10%;
+
+    animation-delay: 5s;
+
+}
+
+
+@keyframes balloonFloat {
+
+    0%, 100% {
+
+        transform:
+            translateY(0)
+            rotate(-4deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-30px)
+            rotate(5deg);
+
+    }
+
+}
+
+
+/* -------------------------
+   FINAL TEXT
+------------------------- */
+
+.final-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+}
+
+
+.final-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    max-width: 700px;
+
+    padding: 30px;
+
+}
+
+
+.final-message {
+
+    margin-top: 30px;
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 24px;
+
+    line-height: 1.8;
+
+    opacity: 0.8;
+
+}
+
+
+.final-wish {
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,0.12);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.12);
+
+}
+
+
+.final-wish p {
+
+    font-family:
+        'Cormorant Garamond',
+        serif;
+
+    font-size: 19px;
+
+    line-height: 1.7;
+
+    opacity: 0.7;
+
+}
+
+
+.final-note {
+
+    margin-top: 15px;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+    opacity: 0.5;
+
+}
+
+
+/* -------------------------
+   END BUTTON
+------------------------- */
+
+#endBtn {
+
+    margin-top: 35px;
+
+    opacity: 0.8;
+
+}
+
+
+/* -------------------------
+   SPARKLE
+------------------------- */
+
+.sparkle {
+
+    position: absolute;
+
+    font-size: 14px;
+
+    color: white;
+
+    pointer-events: none;
+
+    animation:
+        sparkleAnimation
+        2s ease-out
+        forwards;
+
+}
+
+
+@keyframes sparkleAnimation {
+
+    0% {
+
+        opacity: 0;
+
+        transform:
+            scale(0)
+            rotate(0deg);
+
+    }
+
+    30% {
+
+        opacity: 1;
+
+    }
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            scale(1.5)
+            rotate(180deg)
+            translateY(-30px);
+
+    }
+
+}
+
+
+/* -------------------------
+   FINAL RESPONSIVE
+------------------------- */
+
+@media (max-width: 600px) {
+
+    .final-content {
+
+        padding: 20px;
+
+    }
+
+    .final-message {
+
+        font-size: 20px;
+
+    }
+
+    .final-wish p {
+
+        font-size: 17px;
+
+    }
+
+    .lantern {
+
+        font-size: 28px;
+
+    }
+
+}
+/* =====================================================
+   MEMORY PHOTO GALLERY
+===================================================== */
+
+.memories-content {
+    width: min(90%, 800px);
+    text-align: center;
+    margin: 0 auto;
+    padding: 0 0 40px;
+    transform: translateY(-50px);
+}
+
+.memories-title {
+    margin-bottom: 20px;
+}
+
+
+.photo-frame {
+    width: min(70vw, 500px);
+    height: min(50vh, 400px);
+    margin: 0 auto 15px;
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.memory-caption {
+    margin: 10px auto;
+}
+
+
+.photo-frame img.photo-changing {
+
+    opacity: 0;
+
+    transform: scale(1.04);
+
+}
+
+
+.photo-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 12px 0;
+}
+
+
+.photo-controls button {
+
+    margin: 0;
+
+    width: 42px;
+
+    height: 42px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+}
+
+
+#photoCounter {
+
+    font-size: 13px;
+
+    opacity: 0.5;
+
+}
+
+
+.memory-caption {
+
+    min-height: 35px;
+
+    margin-top: 18px;
+
+}
+
+.continue-btn {
+    display: inline-block;
+    margin-top: 10px;
+}
+
+
+@media (max-width: 600px) {
+
+    .photo-frame {
+
+        height: 55vh;
+
+    }
+
+    .memories-title {
+
+        margin-bottom: 20px;
+
+    }
+
+}
+/* MUSIC BUTTON */
+
+.music-toggle {
+
+    position: fixed;
+
+    top: 20px;
+    right: 20px;
+
+    z-index: 2000;
+
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+
+    margin: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.08);
+
+    backdrop-filter:
+        blur(10px);
+
+}
+/* Final page - fit everything nicely */
+#final {
+    overflow-y: auto;
+    padding: 30px 0;
+}
+
+.final-content {
+    width: min(90%, 700px);
+    margin: 0 auto;
+    padding: 20px 0 50px;
+}
+
+.final-content h1 {
+    margin: 10px 0;
+}
+
+.final-message {
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.final-wish {
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.final-wish p {
+    margin: 5px 0;
+}
+
+.final-content h2 {
+    margin: 15px 0 8px;
+}
+
+.final-note {
+    margin: 5px 0 20px;
+}
+
+#endBtn {
+    margin-top: 10px;
+}
+@media (max-width: 600px) {
+
+    #final {
+        padding: 20px 0;
+    }
+
+    .final-content {
+        width: 88%;
+        padding: 10px 0 40px;
+    }
+
+    .final-content h1 {
+        font-size: 2.4rem;
+    }
+
+    .final-message {
+        font-size: 0.95rem;
+    }
+
+    .final-wish {
+        font-size: 0.9rem;
+    }
+
+    .final-content h2 {
+        font-size: 1.3rem;
+    }
+}
